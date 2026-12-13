@@ -1,7 +1,8 @@
 import Image from 'next/image'
+import {EveningLight} from './motion/EveningLight'
 import {efficient} from './efficient'
 import {artSizes} from './art-sizes'
-import {items,project,type Theme} from './catalog'
+import {project,type Theme} from './catalog'
 type Props={art:string;slot?:string;role?:string;sizes?:string;alt?:string;early?:boolean;priority?:boolean;support?:boolean}
 export function Art({art,slot,role='',sizes='100vw',alt='',early=false,priority=false,support=false}:Props){
  const vector=['brand','brand-foot','headline','poster'].includes(art)
@@ -12,6 +13,7 @@ export function Art({art,slot,role='',sizes='100vw',alt='',early=false,priority=
    {support&&<><span className="pool" data-effect="bounce"/><span className="shadow" data-effect="contact"/></>}
    <Image src={'/art/'+(art==='poster'?'poster-type':art)+(vector?'.svg':efficient.includes(art)?'.avif':'.webp')} width={dimensions[0]} height={dimensions[1]} alt={alt} sizes={sizes}
    unoptimized={dimensions.length===2} preload={priority} fetchPriority={priority?'high':undefined} loading={priority?undefined:early?'eager':'lazy'} draggable={false}/>
+   {art==='bor-hero'&&role==='hero-house'&&<EveningLight/>}
    {art==='poster'&&<svg aria-hidden="true" className="sign-stop" xmlns="http://www.w3.org/2000/svg" width="1404.000000" height="317.000000" viewBox="0 0 1404.000000 317.000000" preserveAspectRatio="xMidYMid meet"><g transform="translate(0.000000,317.000000) scale(0.100000,-0.100000)" fill="#fefefe" stroke="none"><path d="M13480 911 c-205 -65 -326 -256 -290 -460 32 -183 161 -312 344 -344 324 -55 576 290 431 590 -86 179 -300 274 -485 214z"/></g></svg>}
   </span>
  </span>
@@ -64,27 +66,13 @@ export function Interior({src,feature=false}:{src:string;feature?:boolean}){
  const sizes=feature?'(max-width:700px) 90vw, (max-width:1120px) 44vw, 23vw':'(max-width:780px) 96vw, 660px'
  const heater=src==='kamen-0'
  const movable:Record<string,string>={'lipa-1':'lipa-table','kamen-1':'kamen-table','bor-1':'sofa','bor-2':'bed'}
- return <span className={'scene room '+(feature?'feature-room':'gallery-room')} data-scene={src} role="img" aria-label={feature?'Тёмная парная с каменкой и ковшом':'Интерьер, иллюстрация'}>
+ return <span className={'scene room '+(feature?'feature-room':'gallery-room')} data-scene={src} role="img" aria-label={feature?heater?'Тёмная парная с каменкой и ковшом':'Душевая в светлой деревянной отделке':'Интерьер, иллюстрация'}>
   <Art art={src} role="cover shell" sizes={sizes} early={!feature}/>
   {heater&&<>
    <Art art="heater" role="stove" sizes="210px" support early={!feature}/>
    <Art art="ladle" role="bucket" sizes="130px" support early={!feature}/>
   </>}
   {movable[src]&&<Art art={movable[src]} role={movable[src]} sizes="(max-width:700px) 72vw, 440px" support early/>}
- </span>
-}
-export function BagArt({packed}:{packed:string[]}){
- return <span className="scene bag-scene" data-scene="kit" aria-hidden="true">
-  <Art art="bag-room" role="cover" sizes="(max-width:700px) 90vw, (max-width:1120px) 44vw, 23vw"/>
-  <span className="bag-stage">
-   <Art art="linen" role="bag" sizes="(max-width:700px) 55vw, 22vw" support/>
-   {items.flatMap(item=>item.art.map(art=>{
-    const inBag=packed.includes(item.id)
-    return <span key={art} className={'item-frame '+(inBag?'packed':'loose')} data-state={inBag?'packed':'loose'}>
-     <Art art={art} role={'item '+art} sizes="104px" support/>
-    </span>
-   }))}
-  </span>
  </span>
 }
 export function Evening(){
@@ -95,4 +83,3 @@ export function Evening(){
   <span className="fade" data-effect="shelter"/>
  </div>
 }
-

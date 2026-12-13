@@ -5,6 +5,7 @@ import './scenes.css'
 import './responsive.css'
 import './motion/stills.css'
 import './motion/motion.css'
+import './motion/optics.css'
 import {ArrivalScript,Airlock} from './motion/Airlock'
 import {Motion} from './motion/Motion'
 import {project} from './catalog'
@@ -14,7 +15,7 @@ const golos=localFont({src:'./fonts/golostext.woff2',variable:'--body',display:'
 
 export const metadata:Metadata={
  title:project.brand+' | '+project.heading,
- description:'Пример выбора бани для вашей компании. Сравните парные, места за столом и условия ночёвки, подготовьте запрос и приглашение.',
+ description:'Пример выбора бани для вашей компании. Сравните парные, места за столом и условия ночёвки, подготовьте запрос.',
  robots:{index:false,follow:false}
 }
 export default function RootLayout({children}:{children:React.ReactNode}){

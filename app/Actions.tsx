@@ -1,10 +1,8 @@
 'use client'
 import {useEffect,useRef,useState,Children,type ReactNode} from 'react'
-import {about,areaNames,baths,byId,defaultRoom,items,nav,occasions,project,slots,mainCopy} from './catalog'
-import {kit} from './logic'
-import {Arrow,Icon,Note,Title} from './Marks'
-import {BagArt} from './Art'
-import {hide,jump,occasion,select,setRoom,show,toggleField,useFields,usePanel} from './store'
+import {about,areaNames,byId,defaultRoom,nav,occasions,project,slots} from './catalog'
+import {Arrow,Icon,Note} from './Marks'
+import {hide,jump,occasion,select,show,toggleTopic,useFields,usePanel} from './store'
 
 export function Fold({children,limit,label,className='',id,batched=false}:{children:ReactNode;limit:number;label:string;className?:string;id:string;batched?:boolean}){
  const all=Children.toArray(children),[count,setCount]=useState(limit)
@@ -30,7 +28,7 @@ export function Pick({id,rate}:{id:string;rate:string}){
 }
 export function Add({topic,label='Добавить вопрос'}:{topic:string;label?:string}){
  const active=useFields().topics.includes(topic)
- return <span className="adding"><button type="button" className={'pill '+(active?'line':'dark')} onClick={()=>toggleField('topics',topic)} aria-pressed={active}>{active?'Убрать вопрос':label}<Icon id={active?'minus':'plus'}/></button>
+ return <span className="adding"><button type="button" className={'pill '+(active?'line':'dark')} onClick={()=>toggleTopic(topic)} aria-pressed={active}>{active?'Убрать вопрос':label}<Icon id={active?'minus':'plus'}/></button>
  {active&&<a href="#visit-request" className="under">К запросу</a>}</span>
 }
 export function AreaLink(){
@@ -38,29 +36,6 @@ export function AreaLink(){
  return <><p>Загляните в парную, посмотрите, где ополоснуться и собраться за чаем.</p>
  <Fold id="all-areas" className="ticks" label="Все зоны" limit={slots.areas}>{areaNames.map(name=><span key={name}><Icon id="tick"/>{name}</span>)}</Fold>
  {bath&&<View id={bath.id} tone="pill dark">Посмотреть, что внутри <Arrow/></View>}</>
-}
-export function Bag(){
- const s=useFields(),bag=kit(s)
- return <section id="what-to-bring" className="feature right">
- <div className="feature-copy" id="bath-bag">
-  <Title cap="Банная сумка" text={mainCopy.kit}/>
-  <label className="bag-select">Комплект для зала
-   <select value={s.room} onChange={e=>setRoom(e.target.value)}>
-    <option value="">Пока выбираю</option>{baths.map(b=><option value={b.id} key={b.id}>{b.name}</option>)}
-   </select>
-  </label>
-  <fieldset id="bring-myself"><legend>Беру сам</legend>
-   <Fold id="bag-items" className="bag-inputs" label="Весь список" limit={slots.bag}>{items.map(item=><label key={item.id}>
-    <input type="checkbox" checked={s.packed.includes(item.id)} onChange={()=>toggleField('packed',item.id)}/>{item.name}</label>)}</Fold>
-  </fieldset><Add topic="kit" label="Уточнить комплект"/>
- </div>
- <BagArt packed={s.packed}/>
- <dl className="bag-state" aria-live="polite">
-  <div id="included-at-bath"><dt>Есть в бане по примеру</dt><dd>{bag.onSiteText||(s.room?'Ничего не требуется':'Выберите зал')}</dd></div>
-  <div id="request-items"><dt>Попросить подготовить</dt><dd>{bag.askText||'Всё берём сами'}</dd></div>
- </dl>
- <Note id="what-to-bring" photo/>
- </section>
 }
 export function Channels({inSheet=false,selected,onSelect}:{inSheet?:boolean;selected?:string;onSelect?:(channel:string)=>void}){
  return <div id={inSheet?'message-channels':'footer-channels'} className="channels">{project.contacts.channels.map((ch,i)=>
@@ -96,4 +71,3 @@ export function Zones(){
  {about.zones.map(z=><span key={z}><Icon id="tick"/>{z}</span>)}
  </Fold>
 }
-

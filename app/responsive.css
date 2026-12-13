@@ -1,7 +1,6 @@
 /* Re-compose by usable aspect, not just device class. */
 @media(min-width:1121px) and (max-width:1280px){
  .hero-copy p{font-size:13px;margin-top:.7vw}
- .bag-inputs{gap:.15em}
  .feature-copy{padding:1.35vw 1.15vw}
 }
 @media(min-width:1121px) and (min-aspect-ratio:181/100){
@@ -71,10 +70,9 @@
  .feature-copy{gap:18px;padding:25px 22px}
  .feature .title h2{font-size:30px}
  .feature>.scene{min-height:35vw}
- .feature-copy .pill,.feature-copy>p,.bag-select,.bag-inputs label,.bag-state{font-size:14px}
+ .feature-copy .pill,.feature-copy>p{font-size:14px}
  .feature-copy .ticks span{font-size:14px}
- .feature .note,.bag-state{padding:14px 21px}
- .bag-stage{max-width:100%;margin-inline:auto}
+ .feature .note{padding:14px 21px}
  #review-pair{margin-block:22px}
  .request{padding:24px 20px;grid-template-columns:29% 59%;gap:0 2%}
  .request-intro h2{font-size:30px}
@@ -122,8 +120,6 @@
  #faq{gap:0 5%}
  .detail-grid{grid-template-columns:1.1fr 1fr}
  .gallery-room{aspect-ratio:1.18}
- .bag-inputs{gap:4px}
- .card-grid{grid-template-columns:1fr 1fr}
 }
 @media(min-width:701px) and (max-width:930px) and (max-aspect-ratio:128/100){
  #hero{height:min(96vw,100svh)}
@@ -147,12 +143,9 @@
  .occasion .arrow{width:30px;height:30px;bottom:15%}
 }
 @media(max-width:780px){
- .detail-grid,.card-grid{grid-template-columns:1fr}
+ .detail-grid{grid-template-columns:1fr}
  .room-info{gap:13px}
  .gallery-room{aspect-ratio:1.67}
- .card-grid{gap:18px}
- .card-inputs .wide-field{grid-column:1/-1}
- .card-inputs .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
  #message-channels{gap:8px}
  #message-channels button{flex-direction:column;flex:1;padding:.55em .25em;font-size:12px}
 }
@@ -246,11 +239,8 @@
  .feature-room .shell img{object-position:center}
  .feature-room .stove{width:24%;right:11%}
  .feature-room .bucket{width:13%;left:28%}
- .feature-copy .pill,.feature-copy>p,.bag-inputs label,.bag-state{font-size:15px}
- .bag-inputs label{min-height:42px}
- .bag-stage{width:83%}
- .bag-state{gap:16px;font-size:14px}
- .feature .note,.bag-state{padding:15px 19px}
+ .feature-copy .pill,.feature-copy>p{font-size:15px}
+ .feature .note{padding:15px 19px}
  #review-pair{grid-template-columns:1fr;gap:18px}
  #review-pair figure,#review-pair figure:nth-child(even){padding:0;border:0}
  #review-pair figure+figure{border-top:1px solid var(--border)!important;padding-top:18px!important}
@@ -260,8 +250,8 @@
  .request{padding:23px 18px 0;grid-template-columns:1fr;gap:18px}
  .request form{min-width:0}
  .request .note{margin:0}
- .request .fields,.card-inputs .fields{grid-template-columns:1fr}
- .request .wide-field,.card-inputs .wide-field{grid-column:auto}
+ .request .fields{grid-template-columns:1fr}
+ .request .wide-field{grid-column:auto}
  .final-fields{gap:16px}
  .final-fields .pill{gap:9px;font-size:14px}
  .final-fields>div{gap:9px}
@@ -302,7 +292,6 @@
  .card-price{gap:.3em}
  .sheet{--sheet-in:14px}
  #site-footer .channels{gap:14px}
- .card-inputs .bag-inputs{grid-template-columns:1fr}
 }
 @media(max-width:700px) and (min-aspect-ratio:56/100){
  .forest .poster{top:11.5%;width:min(90%,57svh);left:50%;translate:-50% 0}
@@ -420,4 +409,3 @@
 @media(max-height:600px) and (orientation:landscape){
  .hero-house{bottom:clamp(28%,calc(68% - 21vw),46%)}
 }
-

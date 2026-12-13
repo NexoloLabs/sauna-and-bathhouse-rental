@@ -5,6 +5,8 @@ import {prepareArrival,prepareLower,profile,root,sceneReady} from './ready'
 import {camera,openForest} from './forest'
 import {scenery} from './land'
 import {feedback} from './feedback'
+import {embers} from './embers'
+import {passage} from './passage'
 import {navigation} from './navigation'
 import type {Held} from './pin'
 
@@ -22,10 +24,13 @@ function run(intro:boolean){
  let stopCamera:(()=>void)|undefined,stopFeedback:(()=>void)|undefined
  let attach:typeof import('./pin').attach|undefined
  let fetching=false,failed=false
- const nav=navigation(target=>held?.at(target)??null)
+ const stopLight=embers()
+ const readingPath=passage()
+ const nav=navigation(target=>held?.at(target)??readingPath.at(target))
  const cut=intro&&!profile().reduced?openForest(profile().desktop):()=>{}
  const frame=()=>{
   paint=0
+  if(!document.hidden)readingPath.paint()
   if(!document.hidden&&!document.querySelector('dialog[open]')&&!document.activeElement?.matches('#request-form :is(textarea,input,select)'))local?.show()
  }
  const scroll=()=>{if(!paint&&local)paint=requestAnimationFrame(frame)}
@@ -92,6 +97,7 @@ function run(intro:boolean){
    }
   }
   if(!reduced){local=scenery(wide,!!held);local.show()}
+  readingPath.measure(wide,!!held,reduced,readMode)
  }
  function reading(){
   const target=parts.find(p=>!p.inert)??parts[0]
@@ -102,7 +108,15 @@ function run(intro:boolean){
  button.addEventListener('click',reading,{signal})
  const size=new ResizeObserver(refresh)
  for(const node of [...parts,...document.querySelectorAll('main,main>section,.feature,.step,.about-grid')])size.observe(node)
- const stopLower=prepareLower(refresh)
+ // An image in its reserved box changes pixels, not geometry. Redraw it
+ // without reconstructing the score for the whole page. Only the arrival
+ // (or loss) of the last required facade can change sticky eligibility;
+ // actual resizes, DOM changes and the import already have their own sync.
+ const stopLower=prepareLower(()=>{
+  const eligible=mode==='wide'&&!readMode&&!failed&&!fetching&&!host.querySelector('.fold-row')
+  if(eligible&&Boolean(held)!==[...host.querySelectorAll<HTMLElement>('.facade')].every(sceneReady))refresh()
+  else scroll()
+ })
  for(const query of ['(prefers-reduced-motion: reduce)','(hover:hover) and (pointer:fine)','(min-width:1121px)']){
   matchMedia(query).addEventListener('change',refresh,{signal})
  }
@@ -114,6 +128,13 @@ function run(intro:boolean){
  },listen)
  function mouse(e:PointerEvent){if(mode==='wide'&&e.pointerType==='mouse'&&!d.dataset.mouse)d.dataset.mouse='true'}
  window.addEventListener('scroll',scroll,listen)
+ document.addEventListener('scroll',e=>{if(e.target instanceof HTMLDialogElement)scroll()}, {...listen,capture:true})
+ document.addEventListener('focusin',scroll,listen)
+ const content=new MutationObserver(records=>{
+  if(records.some(e=>e.type==='attributes'||[...e.addedNodes,...e.removedNodes].some(n=>
+   n instanceof Element&&(e.target!==document.body||n instanceof HTMLDialogElement))))refresh()
+ })
+ content.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open']})
  window.addEventListener('resize',refresh,listen)
  window.visualViewport?.addEventListener('resize',refresh,listen)
  window.addEventListener('pageshow',refresh,listen)
@@ -128,6 +149,7 @@ function run(intro:boolean){
  if(location.hash)nav.hash()
  return ()=>{
   stopped=true;ac.abort();cut();stopLower();size.disconnect();nav.dispose()
+  stopLight();content.disconnect();readingPath.dispose()
   cancelAnimationFrame(updating);cancelAnimationFrame(paint)
   stopFeedback?.();stopCamera?.();local?.dispose();held?.dispose()
   delete d.dataset.motion;delete d.dataset.mouse

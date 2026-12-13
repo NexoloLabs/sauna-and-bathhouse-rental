@@ -96,23 +96,23 @@ export function scenery(desktop:boolean,held:boolean){
    dash(p<1?String(size):'');off(p<1?String(snap(size*(1-p))):'')
   })
  }
- const steam=q(document,'.feature-room')
+ const steam=q(document,'.left .feature-room')
  const ladle=q(steam,'.bucket')
  const room=offset(q(steam,'.shell'),0,desktop?-7:-3.5)
  const roomZoom=assign(q(steam,'.shell .object'),'scale')
- const edge=assign(q(steam,'.shell .object'),'clip-path')
+ const edge=assign(steam,'--shelf-edge')
  link(ladle,.967*H,.493*H,p=>{
   room(1-p)
   roomZoom(p<1?String(snap(1+(1-p)*(desktop?.064:.041))):'')
-  if(!desktop)edge(p===1?'':'inset(0 0 '+snap((1-p)*9)+'% 0)')
+  if(!desktop)edge(p===1?'':snap((1-p)*9)+'%')
  },steam)
- const kit=q(document,'.bag-scene')
- const backing=offset(q(kit,'.cover'),desktop?-8:-4,0)
- const scale=assign(q(kit,'.cover .object'),'scale')
- link(q(kit,'.bag'),.887*H,.49*H,p=>{
+ const rinse=q(document,'.right .feature-room')
+ const backing=offset(q(rinse,'.cover'),desktop?-8:-4,0)
+ const scale=assign(q(rinse,'.cover .object'),'scale')
+ link(rinse,.887*H,.49*H,p=>{
   backing(1-p)
   scale(p===1?'':String(1+snap((1-p)*.08)))
- },kit)
+ },rinse)
  if(desktop){
   const last=q(document,'.reprise')
   const stone=offset(q(last,'.stones'),12,0)

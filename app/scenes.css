@@ -69,6 +69,7 @@
 .stove .pool,.bucket .pool{background:radial-gradient(ellipse,#a2581d52,transparent 66%)}
 .stove .shadow,.bucket .shadow{bottom:-4%;height:22%;inset-inline:-6%}
 .feature-room .shell img{object-position:74% 52%}
+.right .feature-room .shell img{object-position:59% 46%}
 .feature-room .stove{width:40%;bottom:9%;right:6%}
 .feature-room .bucket{width:21%;bottom:13%;left:15%}
 .lipa-table{width:44%;bottom:6%;left:35%}
@@ -76,28 +77,6 @@
 .kamen-table{width:43%;bottom:0;left:28%}
 .sofa{width:81%;left:9.5%;bottom:7%}
 .bed{width:76%;left:12%;bottom:3.5%}
-.bag-scene .cover img{object-position:62% 55%}
-.bag-stage{display:block;position:absolute;inset:auto 0 0;aspect-ratio:1/1}
-.bag{width:75%;left:12.5%;bottom:19.2%}
-.bag .shadow{height:20%;inset-inline:-7%;bottom:-8%}
-.bag .pool{background:radial-gradient(ellipse,#733b2273,transparent 71%)}
-.item-frame{position:absolute;display:block;inset:0}
-.item-frame .item{width:15%}
-.item .pool{display:none}
-.item .shadow{inset-inline:-22%;bottom:-6%;height:13%}
-.loose .towel{left:5%;bottom:7%}
-.loose .wrap{left:19.5%;bottom:4%;width:12.5%}
-.loose .slide-l,.loose .slide-r{left:41%;width:9%;bottom:4.5%}
-.loose .slide-r{left:51%}
-.loose .birch{width:22%;right:3.5%;bottom:6%}
-.bag-stage{--mouth:polygon(12.5% 0%,87.5% 0%,87.5% 46%,77% 48.5%,66% 49.4%,50% 50.2%,32% 49.3%,21% 47.8%,12.5% 46%)}
-.packed{clip-path:var(--mouth)}
-.packed .item{bottom:38%}
-.packed .towel{left:20%;bottom:39.5%}
-.packed .wrap{width:13.5%;left:34%;bottom:38%}
-.packed .slide-l,.packed .slide-r{width:9.6%;left:46.5%;bottom:42.5%}
-.packed .slide-r{left:55.5%;bottom:39.5%}
-.packed .birch{width:23%;left:60%;bottom:36%}
 .reprise{position:absolute;z-index:-1;inset:0 0 0 55%}
 .reprise .cover img{object-position:right 49%;filter:brightness(.82)}
 .edge-house{width:121%;right:-52%;bottom:22%}
@@ -105,4 +84,3 @@
 .edge-house .pool{height:44%;bottom:-30%;background:radial-gradient(ellipse 18% 52% at 23% 50%,#f0a56566,transparent)}
 .stones{width:33%;right:-5%;bottom:-3%}
 .reprise .fade{position:absolute;inset:0;background:linear-gradient(90deg,var(--coal),var(--coal) 10%,#292826ed 58%,transparent 96%)}
-

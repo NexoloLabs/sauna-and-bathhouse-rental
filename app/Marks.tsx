@@ -23,10 +23,9 @@ const signs:Record<string,string>={
  up:'M10 38 38 10M13 10h25v25',right:'M5 24h37L28 10m14 14L28 38',left:'M43 24H6l14-14M6 24l14 14',
  menu:'M5 13h38M5 24h38M5 35h38',close:'M9 9l30 30M9 39 39 9',
  plus:'M6 24h36M24 6v36',minus:'M6 24h36',tick:'M8 24l10 10 22-22',
- download:'M24 4v26L13 19m11 11 11-11M5 30v11h38V30',
  warning:'M24 4 3 43h42zM24 17v12m0 6v1'
 }
-const thick=new Set(['right','left','up','close','menu','plus','minus','tick','download','warning'])
+const thick=new Set(['right','left','up','close','menu','plus','minus','tick','warning'])
 export function Icon({id,className=''}:{id:string;className?:string}){
  return <svg aria-hidden="true" focusable="false" className={'icon '+className} viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth={thick.has(id)?3.1:1.75} strokeLinecap="round" strokeLinejoin="round"><path d={signs[id]??signs.note}/></svg>
 }
@@ -35,4 +34,3 @@ export function Note({id,photo=false,price=false,children}:{id:string;photo?:boo
  return <small className="note" id={'note-'+id}>{children??project.demo}{photo?' '+project.imageNote:''}{price?' '+project.priceNote:''}</small>
 }
 export function Title({cap,text,id}:{cap:string;text:string;id?:string}){return <div className="title"><span className="cap">{cap}</span><h2 id={id}>{text}</h2></div>}
-

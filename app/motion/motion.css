@@ -42,7 +42,6 @@ html[data-arrival=preparing] .retry,html[data-arrival=failed] .waiting{display:n
 #comparison .rate{position:relative}
 #comparison:not([data-held]) .rate:before{content:"";position:absolute;inset:-1px 0 auto;background:var(--border);height:1px;transform-origin:left center;transform:scaleX(var(--course,1))}
 #comparison:not([data-held]) .rate[style*="--course"]{border-top-color:transparent}
-.item-frame .item .object{transform-origin:50% 100%}
 
 /* Floor bounce and the registered edges of the existing chair cutouts. */
 .fire .pool:after{content:"";position:absolute;inset:-22% -15%;opacity:var(--ember,0);background:radial-gradient(ellipse,#ffb665af 4%,#e37e283d 45%,transparent 69%);mix-blend-mode:screen;transform:scale(calc(.77 + .25 * var(--ember,0)))}
@@ -59,5 +58,5 @@ html[data-motion=wide] .courtyard :is(.left-chair,.right-chair) [data-view=decod
  html[data-mouse] .pill:not(:disabled):hover .arrow>.icon{translate:13% -13%}
  html[data-mouse] :is(.occasion,.see):hover .arrow>.icon{translate:18% 0}
 }
-@keyframes unseal{from{clip-path:inset(0 0 8%);opacity:.88}to{clip-path:inset(0);opacity:1}}
+@keyframes unseal{from{clip-path:inset(0 0 8%)}to{clip-path:inset(0)}}
 @keyframes shade{from{background-color:#12131422}to{background-color:#121314bb}}

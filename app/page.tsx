@@ -1,9 +1,11 @@
 import {about,areaNames,baths,byId,currency,examples,locations,extraAbout,mainCopy,minimum,nav,occasions,process,project,questions,rateText,slots,stories,subjectRoom,type Bath} from './catalog'
 import {Art,Brand,Courtyard,Evening,Facade,Interior,Landscape} from './Art'
 import {Arrow,Icon,Note,Title} from './Marks'
-import {Add,AreaLink,Bag,Channels,Fold,MenuLayer,NavMenu,Occasion,Pick,View,Zones} from './Actions'
+import {Add,AreaLink,Channels,Fold,MenuLayer,NavMenu,Occasion,Pick,View,Zones} from './Actions'
 import {GalleryLayer} from './Gallery'
 import {Inquiry,Messaging} from './Request'
+
+import {LightSwitch} from './motion/EveningLight'
 
 function Header(){
  return <header id="site-header">
@@ -18,7 +20,7 @@ function Header(){
 function Hero(){
  return <>
  <section id="hero" aria-labelledby="hero-heading">
-  <Landscape/><Header/>
+  <Landscape/><Header/><LightSwitch/>
   <div className="hero-copy"><h1 id="hero-heading"><Art art="headline" alt={project.heading} sizes="(max-width:700px) 72vw, 31vw" early/></h1>
    <p>{project.tagline}</p>
    <a className="pill light" href="#baths" id="choose-bath">Выбрать баню <Arrow/></a>
@@ -122,7 +124,16 @@ function Features(){
    <Interior src="kamen-0" feature/>
    <Note id="between-sessions" photo/>
   </section>
-  <Bag/>
+  <section id="what-to-bring" className="feature right">
+   <div className="feature-copy">
+    <Title cap="Перед поездкой" text={mainCopy.essentials}/>
+    <p>Возьмите нескользящие тапочки, полотенце и сменную одежду.</p>
+    <p>Если хотите попариться с веником, уточните, можно ли принести свой.</p>
+    <a className="pill dark" href="#visit-request">{project.inquiry} <Arrow/></a>
+   </div>
+   <Interior src="lipa-2" feature/>
+   <Note id="what-to-bring" photo/>
+  </section>
  </div>
 }
 function Reviews(){
@@ -157,7 +168,7 @@ function Contacts(){
 }
 function Footer(){
  return <footer id="site-footer">
-  <div id="demo-notes"><Brand footer/><p>{project.concept}. Запрос и открытка остаются в вашем браузере.</p><a href="#hero">К началу <Icon id="up"/></a></div>
+  <div id="demo-notes"><Brand footer/><p>{project.concept}. Черновик запроса остаётся в вашем браузере.</p><a href="#hero">К началу <Icon id="up"/></a></div>
   <div><strong>Разделы</strong><Fold id="footer-main" label="Ещё" limit={slots.footer}>{nav.slice(0,3).map(([title,id])=><a key={id} href={'#'+id}>{title}</a>)}</Fold></div>
   <div><strong>Бани</strong><Fold id="footer-rooms" label="Ещё" limit={slots.footer}>{baths.map(b=><View key={b.id} id={b.id}>{b.name}</View>)}</Fold></div>
   <div><strong>Перед визитом</strong><Fold id="footer-visit" label="Ещё" limit={slots.footer}>{nav.slice(3).map(([title,id])=><a key={id} href={'#'+id}>{title}</a>)}</Fold></div>
@@ -172,7 +183,8 @@ export default function Page(){
   <button type="button" className="skip read-inline">Читать разделы подряд без закрепления</button>
   <div className="compare-stage"><Catalog/><Example/><Rates/></div>
  </div>
- <Steps/><Features/><Reviews/><Faq/>
+ <div className="preparation"><Steps/><Features/></div>
+ <Reviews/><Faq/>
  <section id="visit-request" className="request">
   <Evening/><div className="request-intro"><h2>{mainCopy.form}</h2><p>Предложите дату и время. Можно пока без даты.</p></div>
   <Inquiry/><Note id="visit-request" price/>

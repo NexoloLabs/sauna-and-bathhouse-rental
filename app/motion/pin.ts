@@ -82,6 +82,13 @@ function build(catalog:HTMLElement,example:HTMLElement,rates:HTMLElement,range:n
 }
 export function attach(wrapper:HTMLElement):Held{
  const stage=wrapper.querySelector<HTMLElement>('.compare-stage')!
+ // We may arrive from the unfolded choreography while this area is
+ // below the fold. Disarm those local CSS channels before GSAP records
+ // its baselines, otherwise a first render can inherit a dimmed CTA.
+ for(const node of view(stage,'[data-flow]')){
+  node.style.removeProperty('--pass')
+  node.removeAttribute('data-flow')
+ }
  const sections=view(stage,':scope > section')
  const [c,e,r]=sections
  const [a,b,z]=sections.map(s=>s.offsetHeight)
@@ -119,6 +126,10 @@ export function attach(wrapper:HTMLElement):Held{
   gsap.registerPlugin(ScrollTrigger)
   ScrollTrigger.enable()
   const line=build(c,e,r,range)
+  // Initialize the independent paths once in the same JS task; this
+  // ensures the very first reading pose uses the same layer ownership
+  // and rasterization as returning to it after a full reverse.
+  line.progress(1,true).progress(0,true)
   controller=ScrollTrigger.create({
    id:'comparison',trigger:wrapper,start:()=>start=origin(),end:()=>origin()+travel,
    animation:line,scrub:true,onUpdate:self=>handle(self.progress),

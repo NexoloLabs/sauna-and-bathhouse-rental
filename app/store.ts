@@ -2,7 +2,7 @@
 import {useSyncExternalStore} from 'react'
 import {empty,choose,toggle,type FormState} from './logic'
 import {byId} from './catalog'
-type Panel={id:'details';room:string;index:number}|{id:'menu'}|{id:'message';channel:string}|{id:'invitation'}
+type Panel={id:'details';room:string;index:number}|{id:'menu'}|{id:'message';channel:string}
 type Store={fields:FormState;panel:Panel|null}
 const initial:Store={fields:empty,panel:null}
 let current=initial
@@ -13,7 +13,7 @@ export const useFields=()=>useSyncExternalStore(listen,()=>current.fields,()=>in
 export const usePanel=()=>useSyncExternalStore(listen,()=>current.panel,()=>initial.panel)
 export const setFields=(patch:Partial<FormState>)=>apply({fields:{...current.fields,...patch}})
 export const setRoom=(id:string,rate?:string)=>apply({fields:choose(current.fields,id,rate)})
-export const toggleField=(key:'topics'|'packed',id:string)=>setFields({[key]:toggle(current.fields[key],id)})
+export const toggleTopic=(id:string)=>setFields({topics:toggle(current.fields.topics,id)})
 let origin:HTMLElement|null=null
 let pending:(()=>void)|undefined
 let waiting=false
@@ -61,4 +61,3 @@ export function occasion(target:string){
  if(byId(target))show({id:'details',room:target,index:0})
  else hide(()=>jump('faq-'+target))
 }
-

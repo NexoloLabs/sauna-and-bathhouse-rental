@@ -1,12 +1,10 @@
 'use client'
-import dynamic from 'next/dynamic'
 import {useState,useRef,useEffect,type RefObject} from 'react'
 import {baths,byId,currency,mainCopy,minimum,noteTopics,project,rateText} from './catalog'
 import {inspect,isoDate,summary,type FormState} from './logic'
-import {hide,jump,setFields,setRoom,show,toggleField,useFields,usePanel} from './store'
+import {hide,jump,setFields,setRoom,show,toggleTopic,useFields,usePanel} from './store'
 import {Arrow,Icon,Note} from './Marks'
 import {Channels,Sheet} from './Actions'
-const Postcard=dynamic(()=>import('./Postcard'),{loading:()=> <p role="status">Готовим открытку…</p>})
 
 function Problem({text,id}:{text?:string;id:string}){
  return text?<span className="problem" role="alert" id={id}><Icon id="warning"/>{text}</span>:null
@@ -16,22 +14,22 @@ function useToday(){
  useEffect(()=>{const update=()=>set(isoDate(new Date()));update();window.addEventListener('focus',update);return ()=>window.removeEventListener('focus',update)},[])
  return today
 }
-export function VisitFields({invitation=false}:{invitation?:boolean}){
+function VisitFields(){
  const s=useFields(),today=useToday(),room=byId(s.room)
  const {rate,notices,total,problems}=inspect(s,new Date())
  const [touched,setTouched]=useState(false)
- const key=invitation?'card-':'visit-'
+ const key='visit-'
  const validate=()=>setTouched(true)
  const props=(field:keyof typeof problems)=>({
-  id:key+field,'aria-invalid':Boolean((touched||invitation)&&problems[field]),
-  'aria-describedby':(touched||invitation)&&problems[field]?key+field+'-problem':undefined,
+  id:key+field,'aria-invalid':Boolean(touched&&problems[field]),
+  'aria-describedby':touched&&problems[field]?key+field+'-problem':undefined,
   value:s[field],onBlur:validate,
   onChange:(e:React.ChangeEvent<HTMLInputElement>)=>setFields({[field]:e.target.value})
  })
  return <>
  <div className="fields" onInvalidCapture={validate}>
   <label>Число гостей <input {...props('guests')} required inputMode="numeric" pattern="[1-9][0-9]{0,2}" placeholder="От 1"/>
-   <Problem id={key+'guests-problem'} text={touched||invitation?problems.guests:undefined}/></label>
+   <Problem id={key+'guests-problem'} text={touched?problems.guests:undefined}/></label>
   <label>Дата приезда<input {...props('date')} type="date" min={today||undefined}/>
    <Problem id={key+'date-problem'} text={problems.date}/></label>
   <label>Срок{rate?s.unit==='hour'?', часов':', суток':''}
@@ -62,9 +60,8 @@ export function Inquiry(){
   show({id:'message',channel:project.contacts.channels[0].id})
  }}>
   <VisitFields/>
-  {(s.topics.length>0||s.packed.length>0)&&<div className="selected-questions">
-   {s.topics.map(id=><button type="button" key={id} onClick={()=>toggleField('topics',id)} title="Убрать вопрос">{noteTopics.find(t=>t.id===id)?.ask}<Icon id="close"/><span className="sr">Убрать вопрос</span></button>)}
-   {s.packed.length>0&&<a href="#what-to-bring">Изменить сумку ({s.packed.length})</a>}
+  {s.topics.length>0&&<div className="selected-questions">
+   {s.topics.map(id=><button type="button" key={id} onClick={()=>toggleTopic(id)} title="Убрать вопрос">{noteTopics.find(t=>t.id===id)?.ask}<Icon id="close"/><span className="sr">Убрать вопрос</span></button>)}
   </div>}
   <div className="final-fields">
    <label>Пожелания<textarea id="visit-notes" rows={2} placeholder="Что ещё уточнить?" value={s.notes} onChange={e=>setFields({notes:e.target.value})}/></label>
@@ -73,14 +70,14 @@ export function Inquiry(){
   </div>
  </form>
 }
-export function Copy({source,id,text,label='Скопировать'}:{source:RefObject<HTMLTextAreaElement|null>;id?:string;text:string;label?:string}){
+function Copy({source,text}:{source:RefObject<HTMLTextAreaElement|null>;text:string}){
  const [status,setStatus]=useState({text:'',result:''})
  async function copy(){
   try{await navigator.clipboard.writeText(text);setStatus({text,result:'Скопировано. Ничего не отправлено.'})}
   catch{source.current?.focus();source.current?.select();setStatus({text,result:'Текст выделен. Скопируйте его вручную.'})}
  }
  return <div className="copy-area">
-  <button type="button" className="pill dark" id={id} onClick={copy} disabled={!text.trim()}>{label}<Icon id="copy"/></button>
+  <button type="button" className="pill dark" onClick={copy} disabled={!text.trim()}>Скопировать<Icon id="copy"/></button>
   <small role="status">{status.text===text?status.result:''}</small>
  </div>
 }
@@ -107,23 +104,12 @@ function Message({fields:s,channel,draft,edit}:{fields:FormState;channel:string;
    <Copy source={area} text={text}/>
    <button type="button" className="pill line" onClick={()=>hide(problems.length?()=>jump('visit-request'):undefined)}><Icon id="left"/>Назад</button>
   </div>
-  <div className="for-friends"><strong>Для друзей</strong>
-  {!s.room||problems.length?<><p>Для открытки выберите зал и укажите число гостей. Проверьте срок, дату и время, если вы их добавили.</p>
-  <button type="button" className="pill line" onClick={()=>hide(()=>jump('visit-request'))}>К форме <Arrow/></button></>:
-  <><p>Поделитесь временем встречи и суммой на человека. Текст администратору в открытку не попадёт.</p>
-  <button type="button" className="pill line" onClick={()=>show({id:'invitation'})}>Приглашение в баню <Arrow/></button></>}
-  </div>
   <Note id="message-sheet" price/>
  </Sheet>
 }
 export function Messaging(){
  const p=usePanel(),s=useFields()
  const [draft,setDraft]=useState<Draft>({source:'',text:''})
- const [caption,setCaption]=useState('')
  if(p?.id==='message')return <Message fields={s} channel={p.channel} draft={draft} edit={setDraft}/>
- if(p?.id==='invitation')return <Sheet id="invitation" title="Для друзей" label={mainCopy.invite} style="invite-sheet">
-  <Postcard caption={caption} setCaption={setCaption}><VisitFields invitation/></Postcard>
- </Sheet>
  return null
 }
-
