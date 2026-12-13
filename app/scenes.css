@@ -1,0 +1,107 @@
+/* Coordinates belong to placement; .object remains free for a future transform. */
+.scene,.placement,.object,.object img{display:block}
+.scene{position:relative;overflow:hidden;isolation:isolate;min-width:0;background:#43403b}
+.scene .placement{position:absolute;pointer-events:none}
+.object{position:relative;transform-origin:50% 92%}
+.object img{display:block;position:relative;width:100%;height:auto;user-select:none;pointer-events:none}
+.cover{inset:0}
+.cover .object,.cover img{width:100%;height:100%}
+.cover img{object-fit:cover}
+.cover .object,.poster .object{transform-origin:50% 50%}
+.pool,.shadow{display:block;position:absolute;left:1%;right:1%;height:12%;bottom:-3%}
+.shadow{background:radial-gradient(ellipse at center,#070503d9,#100a0591 48%,transparent 73%)}
+.pool{inset:auto 0 -12%;height:26%;background:radial-gradient(ellipse at center,#a868385e,transparent 71%)}
+.forest{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#41515f 0%,#8a949f 25%,#202625 50%,#101514 90%)}
+.forest .sky{inset:-1.5% -1% 41%;opacity:.94}
+.forest .sky img{object-position:center 42%}
+.forest .valley{inset:4% -4% 4%;mask-image:linear-gradient(transparent 8%,#000 29%,#000 69%,transparent 98%)}
+.forest .valley img{object-position:50% 49%}
+.mist{position:absolute;inset:14% 0 52%;background:radial-gradient(ellipse,#dae0e750 5%,transparent 68%)}
+.forest .ridge{width:109%;bottom:37%;left:-6%}
+.forest .spruce{width:24%;left:-5.5%;bottom:35.5%}
+.forest .stand{width:16.5%;left:10%;bottom:37.5%}
+.forest .pine{width:19%;right:-4.7%;bottom:36.5%}
+.forest .stone{inset:54% -2% -2%;mask-image:linear-gradient(transparent 1%,black 34%)}
+.forest .stone img{object-position:center 51%;filter:brightness(.88)}
+.forest .poster{top:10.4%;width:92%;left:5.1%}
+.poster img,.hero-copy img,.brand img{filter:drop-shadow(0 1px 3px #0000000f)}
+.hero-house{width:64.6%;left:28.2%;bottom:25.5%}
+.hero-house .shadow{height:13%;bottom:-3.5%;left:-3%;right:-2%;background:radial-gradient(ellipse,#000 4%,#0a0907ef 48%,transparent 74%)}
+.hero-house .pool{height:32%;bottom:-20%;background:radial-gradient(ellipse 20% 29% at 65% 36%,#fec887a3,transparent),radial-gradient(ellipse 19% 23% at 20% 43%,#fead5759,transparent),radial-gradient(ellipse 12% 45% at 56% 59%,#e8883e77,transparent);mix-blend-mode:screen;opacity:.76}
+.hero-house .object:before{content:"";position:absolute;inset:88% 5% -3% 3%;background:linear-gradient(175deg,transparent 6%,#030302ad 28%,transparent 83%);clip-path:polygon(0 20%,97% 5%,91% 78%,52% 96%,0 43%)}
+.forest .boulder{width:25.2%;right:-1.85%;bottom:13.8%;filter:brightness(.78)}
+.forest .brush{width:31%;left:-6%;bottom:14%;filter:brightness(.72)}
+.forest .shelter{position:absolute;inset:0;background:linear-gradient(180deg,#1018219e,transparent 10%,transparent 72%,#070a0c95 98%),
+ radial-gradient(ellipse 44% 26% at 7% 66%,#06090be3 2%,#070b0e9c 50%,transparent),radial-gradient(ellipse 19% 13% at 31% 57%,#0b0c0dc4 3%,#0b0c0d80 42%,transparent),
+ radial-gradient(ellipse 18% 18% at 93% 73%,#08070680,transparent 85%)}
+.courtyard .cover img{object-position:50% 53%;filter:brightness(.85)}
+.fir{width:21%;bottom:38%;right:-6.2%}
+.back-house{width:70%;left:16%;bottom:38.2%}
+.back-house .pool{bottom:-25%;height:42%;background:radial-gradient(ellipse,#eaac638c,transparent 68%)}
+.courtyard .shrub{width:24%;left:-2%;bottom:28%}
+.courtyard .fire{width:18%;left:42%;bottom:14.5%}
+.fire .pool{inset:-26% -82% -68%;height:auto;background:radial-gradient(ellipse,#ff8e2496,transparent 68%)}
+.fire .shadow{bottom:-4%;height:20%;inset-inline:11%}
+.left-chair{width:22%;bottom:9.5%;left:13%}
+.right-chair{width:20%;bottom:11%;right:10%}
+.left-chair .shadow,.right-chair .shadow{height:22%;bottom:-4%;inset-inline:-6%}
+.left-chair .pool,.right-chair .pool{height:35%;bottom:-8%;background:radial-gradient(ellipse,#100a06a3,transparent 70%)}
+.facade{aspect-ratio:2.34;border-radius:var(--radius) var(--radius) 0 0;width:100%}
+.facade .cover img{object-position:center 18%}
+.facade .far{left:-2%;width:105%;bottom:27%;opacity:.87}
+.facade .tree{width:24%;right:-4%;bottom:20%}
+.facade .building{width:80%;bottom:12%;left:10%}
+.facade .building .pool{bottom:-17%;background:radial-gradient(ellipse,#edac5e80,transparent 65%)}
+.facade .edge{width:23%;bottom:-4%;left:-3%}
+.lipa .tree{left:1%;width:16%;bottom:21%}
+.lipa .building{width:62%;left:21%}
+.lipa .cover img{object-position:center 24%;filter:brightness(1.16)}
+.kamen .tree{left:-7%;width:23%;bottom:11%}
+.kamen .building{width:84%;left:8%}
+.kamen .cover img{object-position:center 98%;filter:brightness(.88)}
+.kamen .edge{width:31%;bottom:-3%;left:74%}
+.bor .cover img{object-position:center 5%}
+.bor .tree{width:19%;right:-3%;bottom:18%}
+.gallery-room{aspect-ratio:1.55;border-radius:var(--radius)}
+.room .shell img{object-position:50% 55%}
+.room .stove{width:24%;bottom:11%;right:12%}
+.room .bucket{width:12%;bottom:19%;left:25%}
+.stove .pool,.bucket .pool{background:radial-gradient(ellipse,#a2581d52,transparent 66%)}
+.stove .shadow,.bucket .shadow{bottom:-4%;height:22%;inset-inline:-6%}
+.feature-room .shell img{object-position:74% 52%}
+.feature-room .stove{width:40%;bottom:9%;right:6%}
+.feature-room .bucket{width:21%;bottom:13%;left:15%}
+.lipa-table{width:44%;bottom:6%;left:35%}
+.lipa-table .pool,.kamen-table .pool,.sofa .pool,.bed .pool{background:radial-gradient(ellipse,#25191199,transparent 72%)}
+.kamen-table{width:43%;bottom:0;left:28%}
+.sofa{width:81%;left:9.5%;bottom:7%}
+.bed{width:76%;left:12%;bottom:3.5%}
+.bag-scene .cover img{object-position:62% 55%}
+.bag-stage{display:block;position:absolute;inset:auto 0 0;aspect-ratio:1/1}
+.bag{width:75%;left:12.5%;bottom:19.2%}
+.bag .shadow{height:20%;inset-inline:-7%;bottom:-8%}
+.bag .pool{background:radial-gradient(ellipse,#733b2273,transparent 71%)}
+.item-frame{position:absolute;display:block;inset:0}
+.item-frame .item{width:15%}
+.item .pool{display:none}
+.item .shadow{inset-inline:-22%;bottom:-6%;height:13%}
+.loose .towel{left:5%;bottom:7%}
+.loose .wrap{left:19.5%;bottom:4%;width:12.5%}
+.loose .slide-l,.loose .slide-r{left:41%;width:9%;bottom:4.5%}
+.loose .slide-r{left:51%}
+.loose .birch{width:22%;right:3.5%;bottom:6%}
+.packed{clip-path:polygon(12.5% 0%,87.5% 0%,87.5% 46%,77% 48.5%,66% 49.4%,50% 50.2%,32% 49.3%,21% 47.8%,12.5% 46%)}
+.packed .item{bottom:38%}
+.packed .towel{left:20%;bottom:39.5%}
+.packed .wrap{width:13.5%;left:34%;bottom:38%}
+.packed .slide-l,.packed .slide-r{width:9.6%;left:46.5%;bottom:42.5%}
+.packed .slide-r{left:55.5%;bottom:39.5%}
+.packed .birch{width:23%;left:60%;bottom:36%}
+.reprise{position:absolute;z-index:-1;inset:0 0 0 55%}
+.reprise .cover img{object-position:right 49%;filter:brightness(.82)}
+.edge-house{width:121%;right:-52%;bottom:22%}
+.edge-house .shadow{height:17%;bottom:-5%}
+.edge-house .pool{height:44%;bottom:-30%;background:radial-gradient(ellipse 18% 52% at 23% 50%,#f0a56566,transparent)}
+.stones{width:33%;right:-5%;bottom:-3%}
+.reprise .fade{position:absolute;inset:0;background:linear-gradient(90deg,var(--coal),var(--coal) 10%,#292826ed 58%,transparent 96%)}
+
