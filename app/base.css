@@ -33,15 +33,15 @@ small,.note{font-size:var(--small);line-height:1.4;color:var(--muted);display:bl
 .pill .icon{width:1.05em;height:1.05em}
 .arrow{width:1.75em;height:1.75em;border:1px solid #837e77}
 .arrow .icon{width:.9em;height:.9em}
-.dark,.line:hover,.circle:not(:disabled):hover,.close:hover{background:var(--action);color:var(--inverted)}
+.dark,:where(html[data-mouse]) .line:hover,:where(html[data-mouse]) .circle:not(:disabled):hover,:where(html[data-mouse]) .close:hover{background:var(--action);color:var(--inverted)}
 .dark .arrow{width:1.2em;height:1.2em;border:none}
 .dark .arrow .icon{width:1.1em;height:1.1em}
-.dark:not(:disabled):hover{background:var(--action-over)}
+:where(html[data-mouse]) .dark:not(:disabled):hover{background:var(--action-over)}
 .line,.circle,.close{border:1px solid var(--strong-border)}
 .light{background:var(--light-action);color:var(--text)}
-.light:hover{background:var(--white)}
+:where(html[data-mouse]) .light:hover{background:var(--white)}
 .circle,.close{width:44px;height:44px}
-.under,.links:hover,#main-nav a:hover,#site-footer a:hover,#site-footer button:hover,.more-nav:hover{text-decoration:underline;text-underline-offset:.2em}
+.under,:where(html[data-mouse]) .links:hover,:where(html[data-mouse]) #main-nav a:hover,:where(html[data-mouse]) #site-footer a:hover,:where(html[data-mouse]) #site-footer button:hover,:where(html[data-mouse]) .more-nav:hover{text-decoration:underline;text-underline-offset:.2em}
 .sr,.skip:not(:focus){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;clip:rect(0,0,0,0);border:0}
 .skip:focus{position:fixed;left:1rem;top:1rem;background:var(--paper);padding:1em;z-index:20}
 .fold-row,.adding{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
@@ -71,7 +71,7 @@ small,.note{font-size:var(--small);line-height:1.4;color:var(--muted);display:bl
 .demo-caption .icon{width:2.55em;height:2.55em;stroke-width:1.2}
 #visit-types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:absolute;inset:81% 5.32% 1.65%;gap:.85vw}
 .occasion{position:relative;display:grid;grid-template-columns:auto 1fr;gap:1.15vw;align-content:center;align-items:center;padding:1.4vw 3.2vw 1.5vw 1.4vw;background:linear-gradient(112deg,rgba(43,42,40,.93),rgba(40,40,40,.84));border:1px solid #ffffff38;border-radius:var(--radius);backdrop-filter:blur(9px)}
-.occasion:hover{background:#383633;border-color:#ebe6db}
+:where(html[data-mouse]) .occasion:hover{background:#383633;border-color:#ebe6db}
 .etching{width:4.45vw;height:4.45vw;stroke-width:.9;color:#f5f1eb}
 .occasion strong{font-family:var(--display),sans-serif;font-weight:400;line-height:1.12;font-size:clamp(17px,1.3vw,26px);letter-spacing:-.033em}
 .occasion small{margin-top:.7em}
@@ -96,8 +96,8 @@ small,.note{font-size:var(--small);line-height:1.4;color:var(--muted);display:bl
 .catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.45vw,52px);margin-top:1.05vw}
 .bath-card{background:var(--panel);border-radius:var(--radius);display:flex;flex-direction:column}
 .see{flex:1;display:flex;flex-direction:column;align-items:stretch;width:100%;border-radius:var(--radius)}
-.see:hover .arrow{background:var(--action);color:var(--inverted);border-color:transparent}
-.see:hover .room-name strong{text-decoration:underline;text-underline-offset:.18em}
+:where(html[data-mouse]) .see:hover .arrow{background:var(--action);color:var(--inverted);border-color:transparent}
+:where(html[data-mouse]) .see:hover .room-name strong{text-decoration:underline;text-underline-offset:.18em}
 .card-details,.capacity,.room-name,.card-price{display:flex}
 .card-details{flex-direction:column;align-items:stretch;flex:1;padding:.9vw 1.03vw .45vw;gap:.62vw}
 .capacity,.room-name,.card-price{align-items:baseline;gap:.85em;flex-wrap:wrap}
@@ -163,7 +163,7 @@ summary{display:flex;align-items:center;justify-content:space-between;gap:1em;mi
 summary::-webkit-details-marker{display:none}
 summary .icon{width:1em;height:1em}
 details:not([open]) summary .icon:last-child,details[open] summary .icon:first-of-type{display:none}
-summary:hover{text-decoration:underline;text-underline-offset:.17em}
+:where(html[data-mouse]) summary:hover{text-decoration:underline;text-underline-offset:.17em}
 details>div{padding-bottom:1.5em}
 details>div p{max-width:54em;color:var(--muted)}
 details>div .adding{margin:1em 0 .6em}
@@ -210,12 +210,12 @@ input::placeholder,textarea::placeholder{opacity:1;color:var(--muted)}
 #site-footer .note{grid-column:1/-1;margin-top:1.3vw;padding-top:.9vw;border-top:1px solid #ffffff24}
 #site-footer .channels{gap:.95vw}
 #site-footer .channels button{flex-direction:column;border:none;padding:.25em 0;gap:.5em;align-items:center}
-#site-footer .channels button:hover{background:none;color:var(--white)}
+:where(html[data-mouse]) #site-footer .channels button:hover{background:none;color:var(--white)}
 #site-footer .channels span{width:36px;height:36px}
 .channels{display:flex;gap:10px;flex-wrap:wrap}
 .channels button{border:1px solid var(--strong-border);border-radius:16px;padding:.65em .8em;display:inline-flex;align-items:center;text-align:center;gap:.6em;font-size:var(--ui)}
 .channels span{width:30px;height:30px;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%}
-.channels button[aria-pressed=true],.channels button:hover{background:var(--selected);color:var(--white)}
+.channels button[aria-pressed=true],:where(html[data-mouse]) .channels button:hover{background:var(--selected);color:var(--white)}
 .channels .icon{width:1.25em;height:1.25em;stroke-width:2}
 .channels #message-channels{margin-top:1em}
 /* Native dialog uses top layer, deliberate focus return and an unbroken scroll surface. */

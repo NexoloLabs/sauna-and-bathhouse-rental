@@ -10,8 +10,9 @@ export function Art({art,slot,role='',sizes='100vw',alt='',early=false,priority=
  return <span data-object={slot??art} className={'placement '+role+(support?' supported':'')}>
   <span className="object" data-plane={art}>
    {support&&<><span className="pool" data-effect="bounce"/><span className="shadow" data-effect="contact"/></>}
-   <Image src={'/art/'+art+(vector?'.svg':efficient.includes(art)?'.avif':'.webp')} width={dimensions[0]} height={dimensions[1]} alt={alt} sizes={sizes}
+   <Image src={'/art/'+(art==='poster'?'poster-type':art)+(vector?'.svg':efficient.includes(art)?'.avif':'.webp')} width={dimensions[0]} height={dimensions[1]} alt={alt} sizes={sizes}
    unoptimized={dimensions.length===2} preload={priority} fetchPriority={priority?'high':undefined} loading={priority?undefined:early?'eager':'lazy'} draggable={false}/>
+   {art==='poster'&&<svg aria-hidden="true" className="sign-stop" xmlns="http://www.w3.org/2000/svg" width="1404.000000" height="317.000000" viewBox="0 0 1404.000000 317.000000" preserveAspectRatio="xMidYMid meet"><g transform="translate(0.000000,317.000000) scale(0.100000,-0.100000)" fill="#fefefe" stroke="none"><path d="M13480 911 c-205 -65 -326 -256 -290 -460 32 -183 161 -312 344 -344 324 -55 576 290 431 590 -86 179 -300 274 -485 214z"/></g></svg>}
   </span>
  </span>
 }

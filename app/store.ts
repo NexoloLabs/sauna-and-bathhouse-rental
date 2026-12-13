@@ -48,6 +48,7 @@ export function jump(id:string){
  const target=document.getElementById(id)
  if(!target)return
  if(target instanceof HTMLDetailsElement)target.open=true
+ if(!document.dispatchEvent(new CustomEvent('stay:navigate',{cancelable:true,detail:target})))return
  if(!target.hasAttribute('tabindex'))target.setAttribute('tabindex','-1')
  target.focus({preventScroll:true})
  target.scrollIntoView({block:'start'})

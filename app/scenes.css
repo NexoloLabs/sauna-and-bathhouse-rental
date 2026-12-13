@@ -90,7 +90,8 @@
 .loose .slide-l,.loose .slide-r{left:41%;width:9%;bottom:4.5%}
 .loose .slide-r{left:51%}
 .loose .birch{width:22%;right:3.5%;bottom:6%}
-.packed{clip-path:polygon(12.5% 0%,87.5% 0%,87.5% 46%,77% 48.5%,66% 49.4%,50% 50.2%,32% 49.3%,21% 47.8%,12.5% 46%)}
+.bag-stage{--mouth:polygon(12.5% 0%,87.5% 0%,87.5% 46%,77% 48.5%,66% 49.4%,50% 50.2%,32% 49.3%,21% 47.8%,12.5% 46%)}
+.packed{clip-path:var(--mouth)}
 .packed .item{bottom:38%}
 .packed .towel{left:20%;bottom:39.5%}
 .packed .wrap{width:13.5%;left:34%;bottom:38%}

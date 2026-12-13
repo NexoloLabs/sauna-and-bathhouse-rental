@@ -167,7 +167,12 @@ function Footer(){
 }
 export default function Page(){
  return <><a href="#baths" className="skip">Перейти к выбору бани</a>
- <main><Hero/><About/><Catalog/><Example/><Rates/><Steps/><Features/><Reviews/><Faq/>
+ <main><Hero/><About/>
+ <div id="comparison">
+  <button type="button" className="skip read-inline">Читать разделы подряд без закрепления</button>
+  <div className="compare-stage"><Catalog/><Example/><Rates/></div>
+ </div>
+ <Steps/><Features/><Reviews/><Faq/>
  <section id="visit-request" className="request">
   <Evening/><div className="request-intro"><h2>{mainCopy.form}</h2><p>Предложите дату и время. Можно пока без даты.</p></div>
   <Inquiry/><Note id="visit-request" price/>
