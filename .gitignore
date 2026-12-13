@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.niche-qa/
+skills/
+PLAN.md
+TEMPLATE_MANIFEST.json
+ADAPTATION_GUIDE.md
+*.tsbuildinfo
+*.log
+.env*
+.DS_Store
