@@ -26,7 +26,7 @@ export function EveningLight(){
 }
 
 export function LightSwitch(){
- return <button id="light-switch" type="button" aria-label="Пауза света в окнах" aria-pressed="false" title="Остановить световые переливы">
+ return <button id="light-switch" type="button" aria-label="Пауза движения леса и света в окнах" aria-pressed="false" title="Приостановить движение леса и света">
   <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
    <path className="stop" fill="currentColor" d="M4 3h2.5v10H4ZM9.5 3H12v10H9.5Z"/>
    <path className="resume" fill="currentColor" d="M4 2.5 13 8 4 13.5Z"/>

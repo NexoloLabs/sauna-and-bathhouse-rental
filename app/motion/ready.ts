@@ -50,6 +50,11 @@ export async function prepareView(scene:HTMLElement){
   const layer=im.closest<HTMLElement>('[data-plane]')
   if(!layer)return
   layer.dataset.view=ready[i]?'decoded_or_ready':'fallback_ready'
+  if(layer.parentElement?.matches('.fire')){
+   layer.toggleAttribute('data-flame',ready[i])
+   if(ready[i])layer.style.setProperty('--flame','url("'+im.currentSrc+'")')
+   else layer.style.removeProperty('--flame')
+  }
   if(ready[i]&&layer.parentElement?.matches('.left-chair,.right-chair')){
    layer.style.setProperty('--rim','url("'+im.currentSrc+'")')
   }
@@ -70,6 +75,17 @@ export function prepareArrival(activate:(intro:boolean)=>void){
  const allowIntro=d.dataset.arrival==='preparing'&&!location.hash&&!scrollY
  const nav=performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming|undefined
  const retry=cover.querySelector('button')!
+ const fallback=cover.querySelector<HTMLButtonElement>('.continue')!
+ const proceed=()=>{
+  if(d.dataset.arrival!=='failed'||disposed)return
+  d.dataset.arrivalResult='fallback_ready'
+  try{activate(false)}finally{
+   delete d.dataset.arrival
+   performance.mark('offer-available')
+   document.getElementById('choose-bath')?.focus({preventScroll:true})
+  }
+ }
+ fallback.addEventListener('click',proceed)
  const reload=()=>location.reload()
  retry.addEventListener('click',reload)
  const adjust=()=>{if(!done){revision++;cancelAnimationFrame(frame);frame=requestAnimationFrame(prepare)}}
@@ -144,7 +160,7 @@ export function prepareArrival(activate:(intro:boolean)=>void){
  }
  window.addEventListener('resize',adjust,{passive:true})
  prepare()
- return ()=>{disposed=true;revision++;stop();retry.removeEventListener('click',reload);delete d.dataset.arrival}
+ return ()=>{disposed=true;revision++;stop();fallback.removeEventListener('click',proceed);retry.removeEventListener('click',reload);delete d.dataset.arrival}
 }
 
 export function prepareLower(refresh:()=>void){

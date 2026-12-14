@@ -8,7 +8,7 @@ html[data-arrival] :is(main,body>footer,body>.skip){visibility:hidden}
 .arrival-mark{position:relative;width:min(46vw,230px);aspect-ratio:537/133;background:#706e69}
 .arrival-mark:before{content:"";position:absolute;inset:0;background:var(--white);clip-path:inset(0 calc(100% - var(--read,0%)) 0 0)}
 html[data-arrival=preparing] .retry,html[data-arrival=failed] .waiting{display:none}
-.retry button{margin-top:16px}
+.retry button{margin:16px 6px 0}
 @media(prefers-reduced-motion:reduce){.arrival-mark:before{clip-path:none}}
 .sign-stop{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 3px #0000000f)}
 
@@ -30,18 +30,29 @@ html[data-arrival=preparing] .retry,html[data-arrival=failed] .waiting{display:n
 #comparison:not([data-held]) .read-inline{display:none}
 #comparison[data-held]{height:var(--extent);overflow-anchor:none}
 #comparison[data-held] .compare-stage{
- position:sticky;top:14px;display:grid;grid-template-columns:100%;align-items:center;
+ position:sticky;top:var(--ledge);display:grid;grid-template-columns:100%;align-items:start;
  isolation:isolate;background:var(--paper);height:var(--stage);
 }
 #comparison[data-held] section{grid-area:1/1}
 #comparison[data-held] section[inert]{pointer-events:none}
-#comparison[data-held] #group-example{z-index:1}
+#comparison[data-held] #group-example{z-index:2;pointer-events:none}
+#comparison[data-held] #group-example:not([inert]) .note{pointer-events:auto}
+#comparison[data-held] #baths{z-index:1}
+#comparison[data-phase=prices] #baths{pointer-events:none}
+#comparison[data-phase=prices] #baths:not([inert]) :is(.bath-card,.section-lead):not([inert]){pointer-events:auto}
+#comparison[data-held] #rates{margin-top:var(--band-slot)}
+#comparison[data-held] .ruled{border-color:color-mix(in srgb,var(--border) calc(var(--ink,1)*100%),transparent)}
+#comparison[data-held] .bath-card{background:color-mix(in srgb,var(--panel) calc(var(--paper-mix,1)*100%),transparent)}
+#comparison[data-held] .facade .building .pool{transform-origin:50% 28%;transform:scaleY(calc(1 + .68 * var(--warmth,0)))}
+#comparison[data-held] .facade .building .pool:after{content:"";position:absolute;inset:-70% 8% 0;background:radial-gradient(ellipse,#fab96587,transparent 67%);opacity:var(--warmth,0)}
+#comparison[data-held] .example .icon{transform-origin:center}
+
 #comparison[data-held] .example{background:none;position:relative;isolation:isolate}
-#comparison[data-held] .example:before{content:"";inset:0;position:absolute;z-index:-1;background:var(--coal);border-radius:inherit;transform:scaleX(var(--spread,0));transform-origin:50% 50%}
-#comparison[data-held] .example>dl{clip-path:inset(0 calc(50% * (1 - var(--spread,0))))}
+#comparison[data-held] .example:before{content:"";inset:0;position:absolute;z-index:-1;background:var(--coal);border-radius:inherit;transform:scale(var(--spread,0),var(--thickness,0));transform-origin:50% 50%}
+
 #comparison .rate{position:relative}
-#comparison:not([data-held]) .rate:before{content:"";position:absolute;inset:-1px 0 auto;background:var(--border);height:1px;transform-origin:left center;transform:scaleX(var(--course,1))}
-#comparison:not([data-held]) .rate[style*="--course"]{border-top-color:transparent}
+#comparison .rate:before{content:"";position:absolute;inset:-1px 0 auto;background:var(--border);height:1px;transform-origin:left center;transform:scaleX(var(--course,1))}
+#comparison .rate[style*="--course"]{border-top-color:transparent}
 
 /* Floor bounce and the registered edges of the existing chair cutouts. */
 .fire .pool:after{content:"";position:absolute;inset:-22% -15%;opacity:var(--ember,0);background:radial-gradient(ellipse,#ffb665af 4%,#e37e283d 45%,transparent 69%);mix-blend-mode:screen;transform:scale(calc(.77 + .25 * var(--ember,0)))}
@@ -60,3 +71,13 @@ html[data-motion=wide] .courtyard :is(.left-chair,.right-chair) [data-view=decod
 }
 @keyframes unseal{from{clip-path:inset(0 0 8%)}to{clip-path:inset(0)}}
 @keyframes shade{from{background-color:#12131422}to{background-color:#121314bb}}
+
+.facade[style*="--aperture"]{
+ clip-path:polygon(0 var(--aperture),39% var(--peak),100% var(--aperture),100% 100%,0 100%)
+}
+.facade.kamen[style*="--aperture"]{
+ clip-path:polygon(0 var(--peak),100% var(--aperture),100% 100%,0 100%)
+}
+.facade.bor[style*="--aperture"]{
+ clip-path:polygon(0 var(--aperture),100% var(--peak),100% 100%,0 100%)
+}

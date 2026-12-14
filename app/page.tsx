@@ -26,7 +26,7 @@ function Hero(){
    <a className="pill light" href="#baths" id="choose-bath">Выбрать баню <Arrow/></a>
   </div>
   <span className="demo-caption"><Icon id="note"/> <span>Демонстрация.<br/>Бронь не оформляется</span></span>
-  <div id="visit-types" aria-label="Выберите повод">
+  <div id="visit-types" role="group" aria-label="Выберите повод">
    {occasions.slice(0,slots.occasions).map(o=><Occasion key={o.id} target={o.target}>
     <Icon id={o.icon} className="etching"/><span><strong>{o.title}</strong><small>{o.sub}</small></span><Arrow straight/>
    </Occasion>)}
@@ -79,7 +79,7 @@ function Example(){
  {examples.map(x=>{
   const b=byId(x.bathId),rate=b?.rates[0]
   if(!b)return null
-  return <div key={x.id} className="example">
+  return <div key={x.id} className="example" data-room={b.id}>
   <dl>{[
    ['table','за столом',String(b.table)],['bench','в парной',String(b.steam)],['clock','срок аренды',x.hours+(x.hours===3?' часа':' ч')],['tag','за весь зал',rate?.amount?currency(rate.amount*x.hours):'Уточнить']
   ].map(([icon,t,v])=><div key={icon}><Icon id={icon}/><dt>{t}</dt><dd>{v}</dd></div>)}</dl>

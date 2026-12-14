@@ -1,5 +1,5 @@
 'use client'
-import {useEffect,useRef,useState,Children,type ReactNode} from 'react'
+import {useEffect,useLayoutEffect,useRef,useState,Children,type ReactNode} from 'react'
 import {about,areaNames,byId,defaultRoom,nav,occasions,project,slots} from './catalog'
 import {Arrow,Icon,Note} from './Marks'
 import {hide,jump,occasion,select,show,toggleTopic,useFields,usePanel} from './store'
@@ -7,10 +7,22 @@ import {hide,jump,occasion,select,show,toggleTopic,useFields,usePanel} from './s
 export function Fold({children,limit,label,className='',id,batched=false}:{children:ReactNode;limit:number;label:string;className?:string;id:string;batched?:boolean}){
  const all=Children.toArray(children),[count,setCount]=useState(limit)
  const remaining=Math.max(0,all.length-count)
+ const entering=useRef<number|null>(null)
+ // Content expands before the trigger. Keep the newly exposed item
+ // within keyboard and reading reach even when the last trigger vanishes.
+ useLayoutEffect(()=>{
+  if(entering.current===null)return
+  const next=document.getElementById(id)?.children.item(entering.current)
+  entering.current=null
+  if(!(next instanceof HTMLElement))return
+  if(!next.hasAttribute('tabindex')&&next.tabIndex<0)next.tabIndex=-1
+  next.focus({preventScroll:true})
+  next.scrollIntoView({block:'nearest'})
+ },[count,id])
  return <><div id={id} className={className}>{all.slice(0,count)}</div>
  {all.length>limit&&<div className="fold-row" aria-live="polite">
- {remaining>0&&<button type="button" className="pill line" aria-controls={id} onClick={()=>setCount(batched?count+limit:all.length)}>{label} ({remaining}) <Icon id="plus"/></button>}
- {count>limit&&<button type="button" className="pill line" aria-controls={id} onClick={()=>{setCount(limit);jump(id)}}>Свернуть <Icon id="minus"/></button>}
+ {remaining>0&&<button type="button" className="pill line" aria-controls={id} onClick={()=>{entering.current=count;setCount(batched?count+limit:all.length)}}>{label} ({remaining}) <Icon id="plus"/></button>}
+ {count>limit&&<button type="button" className="pill line" aria-controls={id} onClick={()=>{setCount(limit);if(document.getElementById(id)?.closest('dialog'))entering.current=0;else jump(id)}}>Свернуть <Icon id="minus"/></button>}
  </div>}</>
 }
 export function NavMenu({extra=false}:{extra?:boolean}){

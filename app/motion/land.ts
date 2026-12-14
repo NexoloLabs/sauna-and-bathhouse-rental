@@ -33,7 +33,9 @@ export function scenery(desktop:boolean,held:boolean){
   // sticky. Its current screen y is not its original document position.
   const stage=held?node.closest<HTMLElement>('.compare-stage'):null
   const lift=stage?stage.getBoundingClientRect().top-stage.parentElement!.getBoundingClientRect().top:0
-  const floor=node.getBoundingClientRect().bottom+scrollY-lift
+  const flowParent=node.closest<HTMLElement>('#visit-steps')
+  const drift=flowParent?flowParent.getBoundingClientRect().top-flowParent.parentElement!.getBoundingClientRect().top:0
+  const floor=node.getBoundingClientRect().bottom+scrollY-lift-drift
   let before=-1
   tracks.push(y=>{
    if(gate&&!sceneReady(gate))return
@@ -49,9 +51,13 @@ export function scenery(desktop:boolean,held:boolean){
  const fir=offset(q(yard,'.fir'),-reach*.47,-1)
  const hedge=offset(q(yard,'.shrub'),reach*.72,1.3)
  const warmth=assign(yard,'--ember')
+ const air=assign(fire,'--draught'),flame=assign(fire,'--draft-height')
  link(fire,.948*H,.281*H,p=>{
   if(desktop){chairL(1-ease(bound(p*1.35)));chairR(1-ease(bound((p-.08)*1.33)))}
   fir(1-p);hedge(1-ease(bound(p*1.14)))
+  const breath=Math.sin(Math.PI*p)
+  air(p>0&&p<1?String(snap(Math.sin(5*Math.PI*p)*breath)):'')
+  flame(p>0&&p<1?String(snap((.56+.44*Math.cos(9*Math.PI*p))*breath)):'')
   warmth(p>0&&p<1?String(snap(Math.sin(Math.PI*p)**1.35)):'')
  },yard)
  const facadeRoots=group(document,'.facade')
@@ -59,16 +65,18 @@ export function scenery(desktop:boolean,held:boolean){
   const building=q(facade,'.building')
   const near=offset(q(facade,'.edge'),facade.matches('.kamen')?9:-9,1)
   const tree=offset(q(facade,'.tree'),facade.matches('.lipa,.kamen')?-5:5,0)
-  const mask=assign(q(building,'.object'),'clip-path')
-  const facing=facade.matches('.lipa')?.37:facade.matches('.kamen')?.6:.5
+  const aperture=assign(facade,'--aperture')
+  const facing=assign(facade,'--peak')
   const heading=facade.closest('article')!
   const w=facade.clientWidth,delay=(heading.getBoundingClientRect().left/innerWidth)*.06
   const dist=held?Math.min(H*.25,Math.max(122,facade.clientHeight)):Math.min(.31*H,w*.7)
   const onset=H*(1.015-delay)
   // Incoming travel finishes before the comparison becomes sticky.
   link(building,onset,Math.max(held?H*.65:H*.42,onset-dist),p=>{
-   const cover=(1-p)*(desktop?48:32)
-   mask(cover?'inset(0 '+snap(cover*facing)+'% 0 '+snap(cover*(1-facing))+'%)':'')
+   // The reveal belongs to the whole print, not a crop through
+   // just the floating building with its reflection cut away.
+   aperture(p===1?'':snap((1-p)*(desktop?22:14))+'%')
+   facing(p===1?'':snap((1-p)*(facade.matches('.lipa')?4:11))+'%')
    near(1-p);tree((1-p)*(1-p))
   },facade)
  }

@@ -30,7 +30,7 @@ function run(intro:boolean){
  const cut=intro&&!profile().reduced?openForest(profile().desktop):()=>{}
  const frame=()=>{
   paint=0
-  if(!document.hidden)readingPath.paint()
+  if(!document.hidden){held?.paint();readingPath.paint()}
   if(!document.hidden&&!document.querySelector('dialog[open]')&&!document.activeElement?.matches('#request-form :is(textarea,input,select)'))local?.show()
  }
  const scroll=()=>{if(!paint&&local)paint=requestAnimationFrame(frame)}
@@ -52,12 +52,13 @@ function run(intro:boolean){
    stopFeedback=reduced?undefined:feedback(wide)
   }
   const heights=parts.map(node=>node.offsetHeight)
-  const maxH=Math.max(...heights)
+  const maxH=Math.max(heights[0],heights[2])+heights[1]
   const height=Math.min(innerHeight,window.visualViewport?.height||innerHeight)
-  const fits=height>=680&&height>maxH+Math.min(84,innerHeight*.08)+27
+  const fits=height>=680&&height>maxH+30&&
+   !!host.querySelector('.bath-card')&&!!host.querySelector('.example')&&!!host.querySelector('.rate')
   const allowed=wide&&'inert' in HTMLElement.prototype&&CSS.supports('position','sticky')&&!readMode&&fits&&!host.querySelector('.fold-row')&&!failed
   const available=allowed&&[...host.querySelectorAll<HTMLElement>('.facade')].every(sceneReady)
-  const sig=[available,mode,innerWidth,innerHeight,Math.round(height),...heights,Math.round(host.getBoundingClientRect().top+scrollY)].join(':')
+  const sig=[available,mode,host.querySelectorAll('.bath-card,.rate,.example').length,innerWidth,innerHeight,Math.round(height),...heights,Math.round(host.getBoundingClientRect().top+scrollY)].join(':')
   if(available&&!attach&&!fetching){
    fetching=true
    import('./pin').then(m=>{attach=m.attach;refresh()}).catch(()=>{
@@ -67,12 +68,12 @@ function run(intro:boolean){
   local?.dispose()
   local=undefined
   if(signature!==sig||Boolean(held)!==Boolean(available&&attach)){
-   const box=host.getBoundingClientRect(),inside=box.top<1&&box.bottom>0
+   const box=host.getBoundingClientRect(),inside=box.top<(held?91:1)&&box.bottom>0
    const oldBottom=box.bottom
    const focused=document.activeElement
    let reading=parts.find(p=>p.contains(focused))
    if(!reading&&inside){
-    if(held)reading=parts.find(p=>!p.inert)??parts[held.read()<.5?0:2]
+    if(held)reading=parts[host.dataset.phase==='example'?1:held.read()<.52?0:2]
     else reading=parts.find(s=>s.getBoundingClientRect().bottom>height*.26)
    }
    const direct=location.hash&&document.getElementById(location.hash.slice(1))
@@ -96,11 +97,12 @@ function run(intro:boolean){
     else if(direct&&host.contains(direct)&&reading===direct)nav.hash()
    }
   }
-  if(!reduced){local=scenery(wide,!!held);local.show()}
   readingPath.measure(wide,!!held,reduced,readMode)
+  if(!reduced){local=scenery(wide,!!held);local.show()}
+  held?.paint()
  }
  function reading(){
-  const target=parts.find(p=>!p.inert)??parts[0]
+  const target=parts[host.dataset.phase==='example'?1:host.dataset.phase==='rates'?2:0]
   readMode=true;nav.stop();sync()
   nav.focus(target)
   target.scrollIntoView({block:'start'})
@@ -127,6 +129,11 @@ function run(intro:boolean){
   else if(mode==='wide')d.dataset.mouse='true'
  },listen)
  function mouse(e:PointerEvent){if(mode==='wide'&&e.pointerType==='mouse'&&!d.dataset.mouse)d.dataset.mouse='true'}
+ document.addEventListener('pointermove',e=>{
+  if(tapFirst&&e.pointerType==='mouse'&&profile().desktop){
+   tapFirst=false;refresh();requestAnimationFrame(()=>{if(!stopped)mouse(e)})
+  }
+ },listen)
  window.addEventListener('scroll',scroll,listen)
  document.addEventListener('scroll',e=>{if(e.target instanceof HTMLDialogElement)scroll()}, {...listen,capture:true})
  document.addEventListener('focusin',scroll,listen)

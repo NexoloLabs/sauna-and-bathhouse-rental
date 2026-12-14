@@ -23,14 +23,17 @@ export function camera(){
  const scene=document.getElementById('hero')!
  const word=scene.querySelector<HTMLElement>('.poster')!
  const dot=word.querySelector<SVGElement>('.sign-stop')!
- const alts=[['brush',1],['boulder',.94],['stone',.38],['stand',.36],['spruce',.51],['pine',.46],['ridge',.22],['valley',.09]] as const
+ const alts=[['brush',1],['boulder',.85],['stone',.14],['stand',.36],['spruce',.67],['pine',.6],['ridge',.17],['valley',.065]] as const
  const planes=alts.map(([selector,weight])=>({el:scene.querySelector<HTMLElement>('.forest .'+selector)!,weight}))
  const target=[0,0,0,0],now=[0,0,0,0]
  let raf=0,last=0,live=false
+ // A single read per pointer session. The hero starts at document zero;
+ // scroll, focus, resize and sheet changes invalidate the optical bounds.
+ let geometry:{r:DOMRect;b:DOMRect}|undefined
  const stop=()=>{planes.forEach(p=>p.el.style.removeProperty('translate'));dot.style.removeProperty('translate')}
  const tick=(t:number)=>{
   raf=0
-  if(document.hidden||scrollY>=scene.offsetHeight||document.querySelector('dialog[open]')){out(true);return}
+  if(document.hidden||document.querySelector('dialog[open]')){out(true);return}
   const dt=last?Math.min(t-last,70):16;last=t
   let moving=false
   target.forEach((v,i)=>{
@@ -46,7 +49,7 @@ export function camera(){
  }
  const start=()=>{if(!raf)raf=requestAnimationFrame(tick)}
  const out=(instant=false)=>{
-  live=false;target.fill(0)
+  geometry=undefined;live=false;target.fill(0)
   if(instant){
    cancelAnimationFrame(raf);raf=last=0;now.fill(0);stop()
   }else if(now.some(n=>!!n))start()
@@ -55,7 +58,8 @@ export function camera(){
  const clear=()=>out(true)
  const move=(e:PointerEvent)=>{
   if(e.pointerType!=='mouse'||e.isPrimary===false){clear();return}
-  const r=scene.getBoundingClientRect(),b=word.getBoundingClientRect()
+  geometry??={r:scene.getBoundingClientRect(),b:word.getBoundingClientRect()}
+  const {r,b}=geometry
   const x=e.clientX,y=e.clientY
   const dx=b.left+b.width*(1359/1404)-x,dy=b.top+b.height*(266/317)-y
   const diameter=b.width*84/1404
@@ -63,9 +67,11 @@ export function camera(){
   const fall=Math.max(0,1-distance/(diameter*2.35))
   const strength=Math.min(diameter*.087,7.5)*fall*fall/Math.max(distance,diameter*.18)
   target[2]=dx*strength;target[3]=dy*strength
-  const travel=Math.min(12,r.width*.0072)
-  target[0]=travel*(1-2*(x-r.left)/r.width)
-  target[1]=travel*.58*(1-2*(y-r.top)/r.height)
+  // A soft knee makes central mouse travel meaningful without pulling
+  // the trees or stones out of their overscan at the image boundary.
+  const travel=Math.min(30,r.width*.017)
+  target[0]=travel*Math.tanh(2.15*(1-2*(x-r.left)/r.width))
+  target[1]=travel*.44*Math.tanh(1.7*(1-2*(y-r.top)/r.height))
   live=true;start()
  }
  const clean=new AbortController(),bind={signal:clean.signal,passive:true}

@@ -37,6 +37,7 @@ export function Airlock(){
   <div className="retry">
    <p role="alert">Не удалось загрузить первый экран.</p>
    <button type="button" className="pill light">Повторить</button>
+   <button type="button" className="pill light continue">Открыть доступную часть</button>
   </div>
  </div>
 }
