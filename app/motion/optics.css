@@ -69,7 +69,12 @@ html[data-motion=local] [data-flow]{--unit:.65px}
 }
 [data-flow=step]>.icon:not(.joint){transform-origin:50% 65%;scale:calc(1 - .22 * var(--pass))}
 [data-flow=step] .order{background:color-mix(in srgb,var(--panel),#c8af93 calc(var(--pass)*48%))}
-[data-flow=heat]{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--pass)*21% - var(--shelf-edge,0%)),0 calc(100% - var(--pass)*5%))}
+/* Retire the local shelf trim with the aperture. The separate interior
+   depth pass may still be settling when the card's frame is already open. */
+[data-flow=heat]{
+ --shelf-trim:min(var(--shelf-edge,0%),calc(var(--pass)*28%));
+ clip-path:polygon(0 0,100% 0,100% calc(100% - var(--pass)*21% - var(--shelf-trim)),0 calc(100% - var(--pass)*5%))
+}
 [data-flow=water]{clip-path:inset(0 calc(var(--pass)*19%) 0 0 round 0 var(--radius) 0 0)}
 [data-flow=return]{scale:calc(1 + .078 * var(--pass));transform-origin:77% 55%}
 #review-pair [data-flow=review]{position:relative;border-color:transparent}

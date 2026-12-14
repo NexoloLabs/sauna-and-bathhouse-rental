@@ -15,7 +15,9 @@ h2{font-size:clamp(32px,2.42vw,49px)}
 h3{font-size:clamp(23px,1.8vw,34px)}
 strong{font-weight:500}
 a,button,input,textarea,select,summary{font:inherit;letter-spacing:inherit;color:inherit;outline-offset:4px;touch-action:manipulation}
-button,a,summary{cursor:pointer}
+/* Retain the rounded pressed state and keyboard outline, not the native
+   rectangular tap flash that can show through a newly opened sheet. */
+button,a,summary{cursor:pointer;-webkit-tap-highlight-color:transparent}
 a{text-decoration:none}
 button{min-width:0;background:none;border:0;padding:0;text-align:inherit}
 button:disabled{opacity:.5;cursor:default}

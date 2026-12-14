@@ -64,7 +64,12 @@ export function Facade({theme}:{theme:Theme}){
  </span>
 }
 export function Interior({src,feature=false}:{src:string;feature?:boolean}){
- const sizes=feature?'(max-width:700px) 90vw, (max-width:1120px) 44vw, 23vw':'(max-width:780px) 96vw, 660px'
+ // The room photos are about 2:1, but their display windows can be much
+ // taller. Size the source for the full cover image, including overscan,
+ // rather than just for the width left visible by the crop.
+ const sizes=feature
+  ?'(max-width:700px) calc(155vw - 32px), (max-width:1120px) 77vw, 47vw'
+  :'(max-width:700px) calc(147vw - 68px), (max-width:780px) 116vw, (max-width:1120px) 87vw, 790px'
  const heater=src==='kamen-0'
  const movable:Record<string,string>={'lipa-1':'lipa-table','kamen-1':'kamen-table','bor-1':'sofa','bor-2':'bed'}
  return <span className={'scene room '+(feature?'feature-room':'gallery-room')} data-scene={src} role="img" aria-label={feature?heater?'Тёмная парная с каменкой и ковшом':'Душевая в светлой деревянной отделке':'Интерьер, иллюстрация'}>
