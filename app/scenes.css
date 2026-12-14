@@ -47,12 +47,13 @@
 .left-chair .shadow,.right-chair .shadow{height:22%;bottom:-4%;inset-inline:-6%}
 .left-chair .pool,.right-chair .pool{height:35%;bottom:-8%;background:radial-gradient(ellipse,#100a06a3,transparent 70%)}
 .facade{aspect-ratio:2.34;border-radius:var(--radius) var(--radius) 0 0;width:100%}
+/* Fixed depth order even while pointer and scroll transforms overlap. */
+.facade>.cover{z-index:0}
 .facade .cover img{object-position:center 18%}
-.facade .far{left:-2%;width:105%;bottom:27%;opacity:.87}
-.facade .tree{width:24%;right:-4%;bottom:20%}
-.facade .building{width:80%;bottom:12%;left:10%}
+.facade>.tree{z-index:1;width:24%;right:-4%;bottom:20%}
+.facade>.building{z-index:2;width:80%;bottom:12%;left:10%}
 .facade .building .pool{bottom:-17%;background:radial-gradient(ellipse,#edac5e80,transparent 65%)}
-.facade .edge{width:23%;bottom:-4%;left:-3%}
+.facade>.edge{z-index:3;width:23%;bottom:-4%;left:-3%}
 .lipa .tree{left:1%;width:16%;bottom:21%}
 .lipa .building{width:62%;left:21%}
 .lipa .cover img{object-position:center 24%;filter:brightness(1.16)}

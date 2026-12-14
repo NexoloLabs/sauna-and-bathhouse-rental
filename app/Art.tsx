@@ -54,9 +54,10 @@ export function Courtyard(){
 }
 export function Facade({theme}:{theme:Theme}){
  const size='(max-width:700px) 92vw, 29vw'
+ // The clearing already has mist behind its forest. A second ridge here
+ // would paint over the nearer trees that are part of the photograph.
  return <span className={'scene facade '+theme} data-scene={'facade-'+theme} aria-hidden="true">
   <Art art="clearing" role="cover" sizes={size}/>
-  {theme!=='kamen'&&<Art art="ridge" role="far" sizes={size}/>}
   <Art art={theme==='lipa'?'pine':theme==='bor'?'stand':'spruce'} role="tree" sizes="(max-width:700px) 24vw, 12vw"/>
   <Art art={theme} role="building" sizes={size} support/>
   <Art art={theme==='lipa'?'brush':'boulder'} role="edge" sizes="(max-width:700px) 28vw, 10vw" support/>
